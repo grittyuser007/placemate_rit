@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm list:*)",
+      "Bash(node -e \"const { Conversation } = require\\('@elevenlabs/client'\\); console.log\\(typeof Conversation\\);\")",
+      "Bash(node --check src/server.js)"
+    ]
+  }
+}

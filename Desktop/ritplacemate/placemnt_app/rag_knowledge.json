@@ -1,0 +1,142 @@
+[
+  {
+    "id": "eligibility_basics",
+    "title": "Placement eligibility basics",
+    "content": "Every job posting on PlaceMate carries three hard filters: minimum CGPA, eligible branches, and whether the student has already applied. If the student's CGPA is below the minimum they cannot apply, even if skills match. If their branch is not in the eligible list they cannot apply. Skills, projects, and resume quality affect the match score and shortlisting, but do not override the eligibility filter. If a student is ineligible, the recommendation is either to improve CGPA in upcoming semesters, look for roles that accept their branch, or focus on off-campus opportunities."
+  },
+  {
+    "id": "match_score_explained",
+    "title": "How the match score is computed",
+    "content": "The match percentage a student sees on a job card reflects two signals combined. First, a keyword overlap between the student's skills and the job description plus required skills. Second, a semantic LLM-based score that treats related skills as equivalent (React matches React.js, SQL matches PostgreSQL). A match above 70 percent means the student is well aligned with the role. Between 40 and 70 percent indicates a reasonable fit where targeted upskilling would close the gap. Below 40 percent means the role probably expects a different skill stack than the student currently has."
+  },
+  {
+    "id": "resume_structure",
+    "title": "Campus resume structure",
+    "content": "A campus placement resume should fit on one page and follow this order: name and contact, brief career objective tailored to the role, academic details (branch, CGPA, school board percentages), technical skills grouped by category (languages, frameworks, tools, databases), projects with one-line problem statement and measurable outcomes, internships or work experience with impact, achievements and certifications, and a declaration. Avoid photos, hobbies, and references. Use action verbs. Quantify wherever possible: users served, latency reduced, accuracy improved."
+  },
+  {
+    "id": "resume_project_writeup",
+    "title": "How to write project bullets",
+    "content": "Each project on a resume needs three elements: what problem it solves, how you built it (the stack and your specific contribution), and the outcome in numbers. Bad: 'Built a chat app using React.' Good: 'Built a real-time chat app with React and WebSockets supporting 200 concurrent users, reduced message latency from 800ms to 120ms by switching from polling to socket events.' Always include your individual contribution if it was a team project, and link to the GitHub repo or demo."
+  },
+  {
+    "id": "skill_roadmap_software",
+    "title": "Skill roadmap for a software engineering role",
+    "content": "Students targeting software engineering roles should build depth in one backend language (Java, Python, or Go), one frontend framework (React most commonly), SQL fundamentals, REST and basic system design, and data structures and algorithms. After fundamentals, add one cloud provider basics (AWS or GCP free tier), Docker, and Git workflow. Two or three real projects that demonstrate CRUD, auth, and integration with an external API are more valuable than twenty half-finished tutorials."
+  },
+  {
+    "id": "skill_roadmap_data",
+    "title": "Skill roadmap for a data or ML role",
+    "content": "For data analyst, data scientist, or ML engineer roles the core stack is Python, pandas, NumPy, SQL, and matplotlib or seaborn for visualization. On the statistics side learn descriptive stats, hypothesis testing, regression, and classification basics. For ML add scikit-learn, train-test split, cross-validation, and at least two end-to-end model projects with evaluation metrics. Strong candidates also know how to pull and clean messy real-world data, not just work from Kaggle CSVs. A dashboard project using PowerBI or Tableau rounds out a data analyst resume."
+  },
+  {
+    "id": "skill_roadmap_fullstack",
+    "title": "Skill roadmap for a full-stack role",
+    "content": "Full-stack placement roles expect a frontend framework (React), a backend runtime (Node.js with Express, or Django, or Spring Boot), a database (Postgres or MongoDB), REST APIs, authentication (JWT or sessions), and basic deployment (Render, Vercel, or a VPS). Projects should show the end-to-end flow: form submission, validation, server handling, DB persistence, auth-gated routes, and a deployed live demo. Bonus: WebSockets, file upload, and a CI check."
+  },
+  {
+    "id": "dsa_prep",
+    "title": "DSA interview preparation approach",
+    "content": "Treat DSA prep as a 10 to 12 week commitment, not a one-week cram. Cover arrays, strings, hashmaps, two-pointer, sliding window, linked list, stack and queue, trees, graphs (BFS and DFS), recursion and backtracking, dynamic programming, and basic greedy. Solve 150 to 200 problems across these categories, not thousands. For each problem, understand the pattern, code it once without looking, then revisit after a week. Explain your solution aloud as you code. Mock interviews with peers are worth more than extra problems in the last two weeks."
+  },
+  {
+    "id": "technical_interview_structure",
+    "title": "What a technical interview round looks like",
+    "content": "Most campus technical interviews follow a four-part structure. First, a warm-up on your resume — the interviewer picks one project and probes the decisions you made. Second, a coding problem of easy to medium difficulty, usually around arrays, strings, or hashmaps. Third, core CS fundamentals: OOP, DBMS, OS basics, networking, depending on the role. Fourth, a short system or design question, or a scenario question for freshers. Each round typically runs 45 to 60 minutes. Communicate while you think — silence is the most common reason strong coders get rejected."
+  },
+  {
+    "id": "hr_interview_common_questions",
+    "title": "Common HR interview questions",
+    "content": "HR rounds test cultural fit, motivation, and communication. The most common questions: tell me about yourself, why this company, why this role, describe a challenging situation and how you handled it, what are your strengths and weaknesses, where do you see yourself in five years, why should we hire you, any questions for us. Prepare concrete one-minute answers for each. Keep weaknesses honest but show the fix you have in motion. Always have two thoughtful questions ready for the 'any questions for us' part — never say no."
+  },
+  {
+    "id": "tell_me_about_yourself",
+    "title": "How to answer 'Tell me about yourself'",
+    "content": "This is the most common opening question and also the most often answered badly. Use the present-past-future structure. Present: your current year of study, branch, and one sentence on what you're passionate about. Past: one or two relevant projects or internships that got you to this point, focusing on what you built and learned. Future: what you're looking for in this role and how it fits your trajectory. Keep it under 90 seconds. Do not list your CGPA or school board marks — those are on the resume."
+  },
+  {
+    "id": "strengths_weaknesses",
+    "title": "Answering strengths and weaknesses",
+    "content": "For strengths, pick two that are relevant to the role and back each with a specific example. 'I learn quickly' is weak — 'I picked up React in three weeks to ship my internship project on time' is strong. For weaknesses, never say 'I'm a perfectionist' or 'I work too hard' — interviewers mark these as canned. Pick a real, non-disqualifying weakness and show the concrete action you're taking to fix it. Example: 'I used to avoid public speaking; I joined a debate club this semester and have led three class presentations since.'"
+  },
+  {
+    "id": "coding_round_communication",
+    "title": "Communicating during a coding round",
+    "content": "Even when your code works, how you talk through it decides the outcome. Restate the problem in your own words and confirm the input and output format with one example. Discuss the brute-force approach first with its time and space complexity. Then propose the optimization and why it works. Write code only after the interviewer agrees on the approach. Talk through edge cases before running — empty input, single element, all duplicates, negative numbers, integer overflow. After coding, dry-run with a small example. If stuck, say what you're trying and ask for a hint rather than going silent."
+  },
+  {
+    "id": "system_design_freshers",
+    "title": "Fresher-level system design questions",
+    "content": "Fresh graduates are not expected to design a global-scale system, but interviewers often ask 'how would you design a URL shortener,' 'design a library management system,' or 'design a chat app.' The expected answer covers: clarifying requirements, listing entities and their relationships, sketching a schema, identifying the main API endpoints, and mentioning one scaling consideration (caching, indexing, or a load balancer). Do not memorize a perfect answer — demonstrating structured thinking matters more than completeness."
+  },
+  {
+    "id": "group_discussion_tips",
+    "title": "Group discussion tips",
+    "content": "GD rounds typically run 10 to 15 minutes with 8 to 12 participants on a current-affairs or abstract topic. Scoring is based on content, clarity, listening, and ability to move the discussion forward. Speak in the first 2 minutes even if briefly — late entries rarely recover. Make two or three well-structured points rather than talking constantly. Acknowledge a previous speaker before disagreeing. Never interrupt, never raise your voice, and summarize at the end if given the chance. Read one news app daily for two weeks before your GD round."
+  },
+  {
+    "id": "aptitude_round_prep",
+    "title": "Aptitude and reasoning preparation",
+    "content": "Most campus aptitude rounds have three sections: quantitative (percentages, ratios, time-speed-distance, permutations, probability, number systems), logical reasoning (puzzles, seating arrangement, blood relations, syllogisms), and verbal (reading comprehension, grammar, synonyms). Speed and accuracy both matter — cutoffs are usually 60 to 70 percent with sectional limits. Practice from IndiaBIX, R.S. Aggarwal, or the official materials your campus shares. Take at least 10 full-length mocks in the two weeks before the test."
+  },
+  {
+    "id": "internship_vs_fulltime",
+    "title": "Internship versus full-time offers",
+    "content": "If a student has both an internship offer and a full-time offer on the table, the key questions are: does the internship have a pre-placement offer (PPO) pathway, does the full-time role match their long-term trajectory, and what is the learning curve in each. Generally, a PPO-track internship at a company with strong engineering beats a non-PPO full-time role at an average company. But a confirmed full-time with better pay and a decent learning environment beats an uncertain PPO. Never decline a confirmed offer purely on the hope of a future PPO."
+  },
+  {
+    "id": "offer_negotiation",
+    "title": "Offer and compensation conversations for freshers",
+    "content": "Most campus offers are not negotiable on CTC — the offer is set by the company's fresher band. However, you can ask about: joining bonus, relocation support, base versus variable split, and the work location. Do not negotiate over email before the offer is issued. If you have a competing offer, mention it respectfully only during the formal offer call. Never bluff about a competing offer — HR teams often verify. Once you accept an offer, backing out can get you blacklisted from the placement cell and from that company."
+  },
+  {
+    "id": "improving_low_match",
+    "title": "What to do when the match score is low",
+    "content": "A match score below 40 percent usually means three or more required skills are missing. The student's first step is to look at the skill-gap list on the job card and decide if those are learnable in the 2 to 6 weeks before the drive. Picking up a framework (React, Spring Boot, Django) takes 3 to 4 weeks of focused practice. Picking up a new language takes longer. If the core language is missing, the job is probably not a realistic target this cycle — focus on better-matched drives. Always add the newly learned skill to the profile so the match score updates."
+  },
+  {
+    "id": "resume_build_with_limited_projects",
+    "title": "Building a resume when you have few projects",
+    "content": "Students who feel they have nothing to put on a resume usually undersell what they have done. Coursework projects count if you were the primary author. Open-source contributions, even small PRs, count. Hackathon entries count even without a win. A 10-day self-built clone of a product you use daily counts more than a half-finished tutorial. Pick two projects that show different skills (one backend-heavy, one frontend-heavy or data-heavy) and go deep on both. Depth beats breadth for freshers."
+  },
+  {
+    "id": "profile_update_loop",
+    "title": "Keeping your PlaceMate profile up to date",
+    "content": "Match scores, eligibility checks, and job recommendations all read from the student's profile. If skills, CGPA, or projects are out of date, the recommendations will be misleading. Revisit the profile before every drive window. Add any new certification, hackathon, or internship the moment it happens. Skills should be listed comma-separated, with the actual technology name (use 'React.js' not 'ReactJS', 'Node.js' not 'nodejs') so semantic matching works cleanly. If a project is listed, name the stack and the role you played."
+  },
+  {
+    "id": "application_strategy",
+    "title": "How to prioritize which roles to apply to",
+    "content": "A realistic student applies to every role they are eligible for but puts deep preparation effort into the top 4 or 5. Ranking criteria: match percentage first, then role type fit (do you actually want to do this kind of work), then company engineering reputation, then location. Do not skip eligible roles hoping a 'better' one will come — the placement cycle is uncertain and every drive cleared raises confidence for the next. Keep a simple tracker of applied, shortlisted, round-wise status so you don't double-commit."
+  },
+  {
+    "id": "dealing_with_rejection",
+    "title": "Dealing with rejection during placements",
+    "content": "Every student in a placement cycle gets rejected. The rejection rate across campuses is 80 to 95 percent per drive. Take 24 hours to feel it, then review specifically what tripped you up — was it aptitude, coding, the technical interview, or HR? Fix that one thing before the next drive, don't rewrite your entire prep. Avoid doom-scrolling your batch's offer updates; it compresses a 3-month process into a daily mental beating. Talk to seniors who were placed late in their cycle — it's far more common than the success stories suggest."
+  },
+  {
+    "id": "behavioral_star_method",
+    "title": "STAR method for behavioral questions",
+    "content": "Behavioral questions like 'tell me about a time you led a team' or 'describe a conflict and how you handled it' are best answered with the STAR structure. Situation: set the context in one or two sentences. Task: what was specifically your responsibility. Action: what you did step by step — use 'I' not 'we' when describing your part. Result: what measurably changed because of your action. Prepare four STAR stories that together cover leadership, conflict, failure, and learning — you can remix them for most behavioral prompts."
+  },
+  {
+    "id": "mock_interview_plan",
+    "title": "Mock interview plan in the final two weeks",
+    "content": "Two weeks before a major drive, move from solo prep to mocks. Aim for 3 to 5 mock technical interviews with peers who can push you, and 2 mock HR rounds. Record the technical ones if possible — candidates are consistently surprised how much filler ('um', 'so like', 'basically') they use under pressure. After each mock, write down two things you would do differently. The goal of mocks is not to pass them but to surface the patterns you still need to fix."
+  },
+  {
+    "id": "linkedin_and_github",
+    "title": "LinkedIn and GitHub presence for placements",
+    "content": "Recruiters at campus drives check LinkedIn and GitHub more than most students realize. A clean LinkedIn needs a clear headline (e.g. 'CSE senior | Full-stack developer | React + Node'), a short about paragraph, all your internships and projects mirrored from the resume, and a profile photo. GitHub should show pinned repos with real READMEs — a one-line README is a red flag. Commit history does not need to be green every day, but total dead repos or obvious tutorial forks hurt more than they help. Put live demo links where possible."
+  },
+  {
+    "id": "virtual_interview_logistics",
+    "title": "Logistics for virtual interview rounds",
+    "content": "Most campus interviews today are virtual. Join the call 5 minutes early. Use a laptop, not a phone. Test audio and camera on the exact meeting platform the company is using (Zoom, Teams, Hangouts behave differently). Sit with a plain wall or tidy background and front-facing light. Wear formal or business casual. Keep a printed copy of your resume and a pen and paper for diagrams. Close chat apps and silence notifications. If your network drops, rejoin calmly and apologize once — don't over-explain."
+  },
+  {
+    "id": "what_placemate_can_help_with",
+    "title": "What the PlaceMate assistant can help with",
+    "content": "The chatbot can help with: which listed jobs to prioritize based on the student's profile, why a job is showing as not eligible and what would fix it, resume and project improvement suggestions, skill-gap plans with learning pace, company-specific preparation for the companies currently listed in the student's dashboard, and placement process FAQs. It does not track companies not listed in the current job postings, does not schedule drives, and does not submit applications on the student's behalf. Applications have to be submitted from the Jobs tab."
+  }
+]

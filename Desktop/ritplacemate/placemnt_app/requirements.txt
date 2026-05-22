@@ -1,0 +1,2 @@
+# No external Python dependency is requirpip install nvidia-riva-cliented for Gemini calls.
+pip install nvidia-riva-client
