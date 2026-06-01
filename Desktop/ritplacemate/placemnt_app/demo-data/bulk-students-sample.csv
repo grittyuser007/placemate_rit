@@ -1,0 +1,11 @@
+name,email,password,branch,batch,cgpa,degree_level,skills,projects
+Aarav Mehta,aarav.mehta@msrit.edu,Bulk@123,CSE,2027,8.92,BE,"react, node, postgres","Portfolio Site, Chat App"
+Priya Nair,priya.nair@msrit.edu,Bulk@123,ISE,2027,7.80,BE,"java, spring, sql","Hostel App, Payments Demo"
+Karthik Iyer,karthik.iyer@msrit.edu,Bulk@123,ECE,2027,6.95,BE,"embedded, c, verilog","FPGA ALU, IoT Sensor"
+Meera Joshi,meera.joshi@msrit.edu,Bulk@123,AIML,2027,9.05,BE,"python, tensorflow, pandas","Plant Disease CNN, NLP Bot"
+Rahul Verma,rahul.verma@msrit.edu,Bulk@123,MECH,2027,7.10,BE,"solidworks, matlab","Drone Frame, CFD Sim"
+Sneha Pillai,sneha.pillai@msrit.edu,Bulk@123,CSE,2027,8.30,BE,"python, django, sql","Inventory ERP, REST API"
+Vikram Rao,vikram.rao@msrit.edu,Bulk@123,ISE,2027,7.45,BE,"go, docker, kubernetes","CI Runner, Cluster Monitor"
+Anjali Shetty,anjali.shetty@msrit.edu,Bulk@123,AIML,2027,8.65,BE,"pytorch, opencv","Face Re-ID, Pose Estimator"
+Devansh Gupta,devansh.gupta@msrit.edu,Bulk@123,ECE,2027,7.20,BE,"vhdl, embedded","RISC-V Core, Smart Meter"
+Ishita Bhat,ishita.bhat@msrit.edu,Bulk@123,CSE,2027,9.40,BE,"react, typescript, graphql","Realtime Dashboard, SaaS Boilerplate"

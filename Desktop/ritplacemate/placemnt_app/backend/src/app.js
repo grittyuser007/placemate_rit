@@ -7,6 +7,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json({ limit: "25mb" }));
+app.use(express.text({ type: ["text/csv", "text/plain"], limit: "25mb" }));
 
 app.use(routes);
 

@@ -3,24 +3,28 @@
   "version": "0.1.0",
   "main": "src/server.js",
   "scripts": {
-    "dev": "nodemon src/server.js",
-    "start": "node src/server.js",
-    "seed": "node src/seed.js",
-    "test": "cross-env NODE_ENV=test jest --runInBand",
-    "test:unit": "cross-env NODE_ENV=test jest --runInBand tests/unit",
-    "test:integration": "cross-env NODE_ENV=test jest --runInBand --forceExit tests/integration",
-    "test:coverage": "cross-env NODE_ENV=test jest --runInBand --coverage"
+    "dev": "cross-env NODE_OPTIONS=--use-system-ca nodemon src/server.js",
+    "start": "node --use-system-ca src/server.js",
+    "seed": "node --use-system-ca src/seed.js",
+    "seed:demo": "node --use-system-ca scripts/seed-demo.js",
+    "test": "cross-env NODE_ENV=test NODE_OPTIONS=--use-system-ca jest --runInBand",
+    "test:unit": "cross-env NODE_ENV=test NODE_OPTIONS=--use-system-ca jest --runInBand tests/unit",
+    "test:integration": "cross-env NODE_ENV=test NODE_OPTIONS=--use-system-ca jest --runInBand --forceExit tests/integration",
+    "test:coverage": "cross-env NODE_ENV=test NODE_OPTIONS=--use-system-ca jest --runInBand --coverage"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.1.0",
     "archiver": "^7.0.1",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
+    "googleapis": "^144.0.0",
     "jsonwebtoken": "^9.0.2",
     "nodemailer": "^6.10.1",
     "pdfkit": "^0.18.0",
-    "pg": "^8.13.1"
+    "pg": "^8.13.1",
+    "ws": "^8.21.0"
   },
   "devDependencies": {
     "cross-env": "^7.0.3",

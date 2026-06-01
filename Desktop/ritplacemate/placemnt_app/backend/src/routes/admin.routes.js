@@ -11,7 +11,10 @@ const router = Router();
 // GET /admin/students
 router.get("/admin/students", authRequired, requireRole(...PLACEMENT_ROLES), asyncHandler(async (_req, res) => {
   const { rows } = await db.query(
-    `SELECT u.id, u.name, u.email, s.branch, s.cgpa, s.skills, s.verification_status, s.verification_notes
+    `SELECT u.id, u.name, u.email,
+            s.usn, s.branch, s.cgpa, s.tenth_percent, s.twelfth_percent,
+            s.batch, s.degree_level, s.skills, s.projects, s.certifications, s.resume_link,
+            s.placement_status, s.placed_band, s.verification_status, s.verification_notes
      FROM users u JOIN students s ON u.id = s.user_id
      ORDER BY u.id ASC`
   );
@@ -130,6 +133,103 @@ router.delete("/admin/students/:id", authRequired, requireRole(...PLACEMENT_ROLE
   res.json({ message: "Student removed" });
 }));
 
+// PUT /admin/students/:id/academics — placement-only edit of USN/branch/CGPA/10th %/12th %
+router.put("/admin/students/:id/academics", authRequired, requireRole(...PLACEMENT_ROLES), asyncHandler(async (req, res) => {
+  const id = Number(req.params.id);
+  const { usn, branch, cgpa, tenth_percent, twelfth_percent } = req.body || {};
+  const numOrNull = (v) => (v === "" || v == null ? null : Number(v));
+  const { rowCount } = await db.query(
+    `UPDATE students SET
+       usn             = COALESCE(NULLIF($1, ''), usn),
+       branch          = COALESCE(NULLIF($2, ''), branch),
+       cgpa            = COALESCE($3, cgpa),
+       tenth_percent   = COALESCE($4, tenth_percent),
+       twelfth_percent = COALESCE($5, twelfth_percent)
+     WHERE user_id = $6`,
+    [
+      usn == null ? "" : String(usn).trim(),
+      branch == null ? "" : String(branch).trim(),
+      numOrNull(cgpa),
+      numOrNull(tenth_percent),
+      numOrNull(twelfth_percent),
+      id,
+    ]
+  );
+  if (!rowCount) return res.status(404).json({ message: "Student not found" });
+  res.json({ message: "Academics updated" });
+}));
+
+// PUT /admin/students/:id — full profile edit by placement+admin
+router.put("/admin/students/:id", authRequired, requireRole(...PLACEMENT_ROLES), asyncHandler(async (req, res) => {
+  const id = Number(req.params.id);
+  const {
+    name, email, password,
+    usn, branch, cgpa, tenth_percent, twelfth_percent,
+    batch, degree_level, skills, projects, certifications, resume_link,
+    placement_status, placed_band,
+  } = req.body || {};
+  const numOrNull = (v) => (v === "" || v == null ? null : Number(v));
+
+  const { rows: existingRows } = await db.query(`SELECT id, role FROM users WHERE id = $1`, [id]);
+  if (!existingRows.length || existingRows[0].role !== "student") {
+    return res.status(404).json({ message: "Student not found" });
+  }
+
+  const hash = password ? await bcrypt.hash(password, 10) : null;
+  const client = await db.pool.connect();
+  try {
+    await client.query("BEGIN");
+    await client.query(
+      `UPDATE users SET
+         name = COALESCE($1, name),
+         email = COALESCE($2, email),
+         password_hash = COALESCE($3, password_hash)
+       WHERE id = $4`,
+      [name ?? null, email ?? null, hash, id]
+    );
+    await client.query(
+      `UPDATE students SET
+         usn             = COALESCE(NULLIF($1, ''), usn),
+         branch          = COALESCE(NULLIF($2, ''), branch),
+         cgpa            = COALESCE($3, cgpa),
+         tenth_percent   = COALESCE($4, tenth_percent),
+         twelfth_percent = COALESCE($5, twelfth_percent),
+         batch           = COALESCE(NULLIF($6, ''), batch),
+         degree_level    = COALESCE(NULLIF($7, ''), degree_level),
+         skills          = COALESCE($8, skills),
+         projects        = COALESCE($9, projects),
+         certifications  = COALESCE($10, certifications),
+         resume_link     = COALESCE($11, resume_link),
+         placement_status= COALESCE(NULLIF($12, ''), placement_status),
+         placed_band     = COALESCE($13, placed_band)
+       WHERE user_id = $14`,
+      [
+        usn == null ? "" : String(usn).trim(),
+        branch == null ? "" : String(branch).trim(),
+        numOrNull(cgpa),
+        numOrNull(tenth_percent),
+        numOrNull(twelfth_percent),
+        batch == null ? "" : String(batch).trim(),
+        degree_level == null ? "" : String(degree_level).trim(),
+        skills ?? null,
+        projects ?? null,
+        certifications ?? null,
+        resume_link ?? null,
+        placement_status == null ? "" : String(placement_status).trim(),
+        placed_band ?? null,
+        id,
+      ]
+    );
+    await client.query("COMMIT");
+    res.json({ message: "Student updated" });
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
+}));
+
 // GET /admin/companies
 router.get("/admin/companies", authRequired, requireRole(...PLACEMENT_ROLES), asyncHandler(async (_req, res) => {
   const { rows } = await db.query(
@@ -161,6 +261,44 @@ router.post("/admin/companies", authRequired, requireRole(...PLACEMENT_ROLES), a
     );
     await client.query("COMMIT");
     res.status(201).json(user);
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
+}));
+
+// PUT /admin/companies/:id — full profile edit by placement+admin
+router.put("/admin/companies/:id", authRequired, requireRole(...PLACEMENT_ROLES), asyncHandler(async (req, res) => {
+  const id = Number(req.params.id);
+  const { name, email, password, companyName, description } = req.body || {};
+
+  const { rows: existingRows } = await db.query(`SELECT id, role FROM users WHERE id = $1`, [id]);
+  if (!existingRows.length || existingRows[0].role !== "company") {
+    return res.status(404).json({ message: "Company not found" });
+  }
+  const hash = password ? await bcrypt.hash(password, 10) : null;
+  const client = await db.pool.connect();
+  try {
+    await client.query("BEGIN");
+    await client.query(
+      `UPDATE users SET
+         name = COALESCE($1, name),
+         email = COALESCE($2, email),
+         password_hash = COALESCE($3, password_hash)
+       WHERE id = $4`,
+      [name ?? null, email ?? null, hash, id]
+    );
+    await client.query(
+      `UPDATE companies SET
+         company_name = COALESCE(NULLIF($1, ''), company_name),
+         description  = COALESCE($2, description)
+       WHERE user_id = $3`,
+      [companyName == null ? "" : String(companyName).trim(), description ?? null, id]
+    );
+    await client.query("COMMIT");
+    res.json({ message: "Company updated" });
   } catch (err) {
     await client.query("ROLLBACK");
     throw err;
@@ -265,6 +403,27 @@ router.post("/admin/placement-dept", authRequired, requireRole("admin"), asyncHa
     [name, email, hash]
   );
   res.status(201).json(rows[0]);
+}));
+
+// PUT /admin/placement-dept/:id — admin-only edit of placement-dept user
+router.put("/admin/placement-dept/:id", authRequired, requireRole("admin"), asyncHandler(async (req, res) => {
+  const id = Number(req.params.id);
+  const { name, email, password } = req.body || {};
+  const { rows: existingRows } = await db.query(`SELECT id, role FROM users WHERE id = $1`, [id]);
+  if (!existingRows.length || existingRows[0].role !== "placement_dept") {
+    return res.status(404).json({ message: "Placement department user not found" });
+  }
+  const hash = password ? await bcrypt.hash(password, 10) : null;
+  const { rows } = await db.query(
+    `UPDATE users SET
+       name = COALESCE($1, name),
+       email = COALESCE($2, email),
+       password_hash = COALESCE($3, password_hash)
+     WHERE id = $4
+     RETURNING id, name, email, role`,
+    [name ?? null, email ?? null, hash, id]
+  );
+  res.json(rows[0]);
 }));
 
 // DELETE /admin/placement-dept/:id
@@ -440,41 +599,9 @@ router.delete("/admin/bands/:id", authRequired, requireRole(...PLACEMENT_ROLES),
   res.json({ message: "Band removed" });
 }));
 
-// POST /admin/assessments
-router.post("/admin/assessments", authRequired, requireRole(...PLACEMENT_ROLES), asyncHandler(async (req, res) => {
-  const { title, questions } = req.body;
-  const { rows } = await db.query(
-    `INSERT INTO assessments (title, created_by, questions_json)
-     VALUES ($1, $2, $3::jsonb)
-     RETURNING id, title, questions_json`,
-    [title, req.user.id, JSON.stringify(questions || [])]
-  );
-  res.status(201).json(rows[0]);
-}));
+// assessments removed — superseded by job-level extra_fields
 
-// POST /admin/drives
-router.post("/admin/drives", authRequired, requireRole(...PLACEMENT_ROLES), asyncHandler(async (req, res) => {
-  const { title, driveDate, details } = req.body;
-  const { rows } = await db.query(
-    `INSERT INTO drives (title, drive_date, details)
-     VALUES ($1, $2, $3)
-     RETURNING *`,
-    [title, driveDate, details || ""]
-  );
-  res.status(201).json(rows[0]);
-}));
-
-// POST /admin/stats
-router.post("/admin/stats", authRequired, requireRole(...PLACEMENT_ROLES), asyncHandler(async (req, res) => {
-  const { year, placed, totalStudents, topCompanies } = req.body;
-  const { rows } = await db.query(
-    `INSERT INTO placement_stats (year, placed, total_students, top_companies)
-     VALUES ($1, $2, $3, $4)
-     RETURNING *`,
-    [year, placed, totalStudents, topCompanies || ""]
-  );
-  res.status(201).json(rows[0]);
-}));
+// drives + stats removed — superseded by published jobs + stats.service
 
 // GET /admin/resume-template
 router.get("/admin/resume-template", authRequired, requireRole(...PLACEMENT_ROLES), asyncHandler(async (_req, res) => {

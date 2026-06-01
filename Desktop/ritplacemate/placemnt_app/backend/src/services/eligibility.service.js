@@ -3,7 +3,7 @@ const db = require("../db");
 async function getBandForCtc(ctc) {
   const value = Number(ctc || 0);
   const { rows } = await db.query(
-    `SELECT id, band_name, min_ctc, max_ctc, offers_allowed
+    `SELECT id, band_name, min_cgpa, cgpa_tolerance, min_ctc, max_ctc, offers_allowed
      FROM placement_bands
      WHERE $1 >= min_ctc
        AND (max_ctc IS NULL OR $1 < max_ctc)
@@ -32,8 +32,8 @@ async function countExistingOffersInBand(studentId, band, { excludeApplicationId
      FROM applications a
      JOIN jobs j ON j.id = a.job_id
      WHERE a.student_user_id = $1
-       AND a.status = 'selected'
-       AND j.status = 'approved'
+       AND a.stage_status = 'accepted'
+       AND j.status = 'published'
        AND j.ctc_lpa >= $2
        ${maxClause}
        ${excludeClause}`,
@@ -51,9 +51,7 @@ async function checkBandOfferAvailability(studentId, jobId, { excludeApplication
   if (!job) return { ok: false, reason: "Job not found", band: null };
 
   const ctc = Number(job.ctc_lpa || 0);
-  if (ctc <= 0) {
-    return { ok: true, reason: "", band: null };
-  }
+  if (ctc <= 0) return { ok: true, reason: "", band: null };
 
   const band = await getBandForCtc(ctc);
   if (!band) return { ok: true, reason: "", band: null };
@@ -85,7 +83,6 @@ async function ensureRoleProfile(client, user, meta = {}) {
     );
     return;
   }
-
   if (user.role === "company") {
     const companyName = (meta.companyName || `${user.name} Pvt Ltd`).trim();
     const description = (meta.companyDescription || "").trim();
@@ -101,9 +98,56 @@ async function ensureRoleProfile(client, user, meta = {}) {
   }
 }
 
+// Returns student rows eligible for a given job:
+//  - branch in branch_filter (if specified)
+//  - cgpa >= job.min_cgpa - band.cgpa_tolerance (when band defined)
+//  - batch in eligible_batches (csv) when specified
+//  - excludes students already at offer cap for the job's band
+async function eligibleStudentsForJob(jobRow) {
+  const branches = Array.isArray(jobRow.branch_filter) ? jobRow.branch_filter : [];
+  const batches = String(jobRow.eligible_batches || "")
+    .split(",").map((s) => s.trim()).filter(Boolean);
+  const band = await getBandForCtc(jobRow.ctc_lpa);
+  const minCgpa = Math.max(0, Number(jobRow.min_cgpa || 0) - Number(band?.cgpa_tolerance || 0));
+
+  const params = [minCgpa];
+  let branchClause = "";
+  if (branches.length) {
+    params.push(branches);
+    branchClause = `AND s.branch = ANY($${params.length}::text[])`;
+  }
+  let batchClause = "";
+  if (batches.length) {
+    params.push(batches);
+    batchClause = `AND s.batch = ANY($${params.length}::text[])`;
+  }
+  const { rows } = await db.query(
+    `SELECT u.id AS user_id, u.name, u.email, s.branch, s.cgpa, s.batch, s.placement_status, s.usn
+       FROM users u
+       JOIN students s ON s.user_id = u.id
+      WHERE u.role = 'student'
+        AND COALESCE(s.cgpa, 0) >= $1
+        ${branchClause}
+        ${batchClause}`,
+    params
+  );
+
+  // Hard-block students at band cap
+  const filtered = [];
+  for (const r of rows) {
+    if (band) {
+      const used = await countExistingOffersInBand(r.user_id, band);
+      if (Number(band.offers_allowed || 0) > 0 && used >= Number(band.offers_allowed)) continue;
+    }
+    filtered.push(r);
+  }
+  return filtered;
+}
+
 module.exports = {
   getBandForCtc,
   countExistingOffersInBand,
   checkBandOfferAvailability,
   ensureRoleProfile,
+  eligibleStudentsForJob,
 };

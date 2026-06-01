@@ -5,8 +5,36 @@ const { authRequired } = require("../middleware");
 const { VALID_ROLES } = require("../config/constants");
 const { signToken } = require("../utils/token");
 const { sendMail } = require("../utils/email");
+const gmail = require("../utils/gmail");
 
 const router = Router();
+
+// ---------- Gmail OAuth ----------
+router.get("/auth/gmail/start", authRequired, (req, res) => {
+  const url = gmail.getAuthUrl(String(req.user.id));
+  if (!url) return res.status(503).json({ message: "Gmail OAuth not configured. Set GOOGLE_CLIENT_ID/SECRET." });
+  res.json({ url });
+});
+
+router.get("/auth/gmail/callback", async (req, res) => {
+  try {
+    const code = String(req.query.code || "");
+    const state = String(req.query.state || "");
+    const userId = Number(state);
+    if (!code || !userId) return res.status(400).send("Missing code/state");
+    const { tokens, email } = await gmail.exchangeCodeForTokens(code);
+    await gmail.saveCredentials(userId, email, tokens);
+    const back = process.env.FRONTEND_URL || "http://localhost:5173";
+    res.redirect(`${back}/settings?gmail=connected`);
+  } catch (e) {
+    res.status(500).send("Gmail connect failed: " + e.message);
+  }
+});
+
+router.get("/auth/gmail/status", authRequired, async (req, res) => {
+  const row = await gmail.getCredentialsRow(req.user.id);
+  res.json({ connected: !!row, email: row?.email || null });
+});
 
 router.post("/auth/register", async (req, res) => {
   try {

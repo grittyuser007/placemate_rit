@@ -2,8 +2,11 @@ import { useMemo, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import AuthPage from "./pages/AuthPage";
 import StudentPage from "./pages/StudentPage";
+import StudentOverhaulPanel from "./pages/StudentOverhaulPanel";
 import CompanyPage from "./pages/CompanyPage";
+import CompanyOverhaulPanel from "./pages/CompanyOverhaulPanel";
 import PlacementPage from "./pages/PlacementPage";
+import PlacementOverhaulPanel from "./pages/PlacementOverhaulPanel";
 import PublicFeedbackPage from "./pages/PublicFeedbackPage";
 
 function useAuth() {
@@ -73,6 +76,15 @@ export default function App() {
         path="/student"
         element={
           <ProtectedRole allowedRole="student">
+            <StudentOverhaulPanel token={token} user={user} onLogout={logout} />
+          </ProtectedRole>
+        }
+      />
+
+      <Route
+        path="/student-legacy"
+        element={
+          <ProtectedRole allowedRole="student">
             <StudentPage token={token} user={user} onLogout={logout} />
           </ProtectedRole>
         }
@@ -82,6 +94,15 @@ export default function App() {
         path="/company"
         element={
           <ProtectedRole allowedRole="company">
+            <CompanyOverhaulPanel token={token} user={user} onLogout={logout} onUserUpdate={updateUser} />
+          </ProtectedRole>
+        }
+      />
+
+      <Route
+        path="/company-legacy"
+        element={
+          <ProtectedRole allowedRole="company">
             <CompanyPage token={token} user={user} onLogout={logout} onUserUpdate={updateUser} />
           </ProtectedRole>
         }
@@ -89,6 +110,15 @@ export default function App() {
 
       <Route
         path="/placement"
+        element={
+          <ProtectedRole allowedRole={["admin", "placement_dept"]}>
+            <PlacementOverhaulPanel token={token} user={user} onLogout={logout} />
+          </ProtectedRole>
+        }
+      />
+
+      <Route
+        path="/placement-legacy"
         element={
           <ProtectedRole allowedRole={["admin", "placement_dept"]}>
             <PlacementPage token={token} user={user} onLogout={logout} />
